@@ -1,0 +1,40 @@
+<?php
+session_start();
+if(isset($_SESSION['user_id'])){
+    // Redirect logged-in users to their dashboard based on role
+    if($_SESSION['role'] == 'admin'){
+        header("Location: admin_dashboard.php");
+    } elseif($_SESSION['role'] == 'organizer'){
+        header("Location: organizer_dashboard.php");
+    } elseif($_SESSION['role'] == 'participant'){
+        header("Location: participant_dashboard.php");
+    }
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<body>
+    <header>
+        <h2>About Creator</h2>
+        <nav>
+            <a href="index.html">Back to Home</a>
+        </nav>
+    </header>
+
+<div class="container">
+    <div class="card">
+        <h2>Mariha Marjana</h2>
+        <p><strong>ID:      </strong>1233</p>
+        <p><strong>Section: </strong>F</p>
+        <p><strong>Batch:   </strong>44</p>
+    </div>
+</div>
+</body>
+</html>

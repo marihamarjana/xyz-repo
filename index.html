@@ -1,0 +1,32 @@
+<?php
+session_start();
+if(isset($_SESSION['role'])){
+    if($_SESSION['role']=='admin') header("Location: admin_dashboard.php");
+    elseif($_SESSION['role']=='organizer') header("Location: organizer_dashboard.php");
+    else header("Location: participant_dashboard.php");
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h2>Event Management System</h2>
+    <nav>
+        <a href="login.php">Login</a>
+        <a href="register.php">Register</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+<div class="container">
+    <div class="card">
+        <h1>Welcome to Event Management System</h1>
+        <p>Manage events efficiently.</p>
+        <a href="register.php" class="btn">Get Started</a>
+    </div>
+</div>
+</body>
+</html>
